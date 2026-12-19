@@ -1,5 +1,9 @@
 # ai-image-check
 
+[![CI](https://github.com/zzz6519003/ai-image-check/actions/workflows/ci.yml/badge.svg)](https://github.com/zzz6519003/ai-image-check/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 面向 Python 的 AI 图片来源线索检测库。首版在本地读取元数据、可选的 C2PA 声明及可见文字，输出可解释的证据。
 
 ## 安装
