@@ -6,9 +6,9 @@ from ai_image_check import detect, detector
 def test_no_evidence_is_inconclusive(tmp_path):
     path = tmp_path / "plain.png"
     Image.new("RGB", (40, 40)).save(path)
-    result = detect(path, ocr=False, c2pa=False)
+    result = detect(path, ocr=False, c2pa=False, watermark=False)
     assert result["verdict"] == "inconclusive"
-    assert result["checks"]["invisible_watermark"] == "unsupported"
+    assert result["checks"]["invisible_watermark"] == "disabled"
 
 
 def test_metadata_hint(tmp_path):
@@ -16,7 +16,7 @@ def test_metadata_hint(tmp_path):
     info = PngImagePlugin.PngInfo()
     info.add_text("parameters", "Stable Diffusion negative prompt: blur")
     Image.new("RGB", (40, 40)).save(path, pnginfo=info)
-    assert detect(path, ocr=False, c2pa=False)["verdict"] == "ai_indicated"
+    assert detect(path, ocr=False, c2pa=False, watermark=False)["verdict"] == "ai_indicated"
 
 
 def test_visible_text(monkeypatch, tmp_path):

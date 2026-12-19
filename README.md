@@ -46,7 +46,15 @@ print(result["verdict"], result["evidence"], result["checks"])
 
 ## 不可见水印
 
-本版尚未实现通用不可见水印检测。SynthID 等需要相应检测器或服务，当前返回 unsupported。后续可增加供应商适配器并用授权样本评估。
+安装可选组件后可检查 Diffusers SDXL 固定水印。
+
+```bash
+python -m pip install -e '.[watermark]'
+ai-image-check photo.png --format text
+ai-image-check photo.png --no-watermark
+```
+
+检测使用 48 位完全匹配，输出仅为来源线索。压缩、裁剪或不同生成配置可能导致漏检。组件缺失时返回 `watermark_sdk_unavailable`。SynthID 和其他专有水印尚未接入。参考 [Diffusers SDXL 水印实现](https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/stable_diffusion_xl/watermark.py)。
 
 ## 开发
 
@@ -67,3 +75,5 @@ GitHub Actions 在推送和 PR 时运行测试、检查及构建。Dependabot �
 MIT 许可，见 LICENSE。
 
 推送 `v*` 标签会触发 Release 工作流，构建发行包并创建 GitHub Release。标签版本应与 pyproject.toml 中的版本保持一致。
+
+可选 SDK 集成测试可使用 `AI_IMAGE_CHECK_WATERMARK_TEST=1 pytest tests/test_watermark.py`。该组件会安装较大的 PyTorch 和 OpenCV 依赖。
