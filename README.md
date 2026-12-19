@@ -1,5 +1,7 @@
 # ai-image-check
 
+[English](README.en.md) | 简体中文
+
 [![CI](https://github.com/zzz6519003/ai-image-check/actions/workflows/ci.yml/badge.svg)](https://github.com/zzz6519003/ai-image-check/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -18,10 +20,20 @@ python -m pip install -e '.[dev,c2pa]'
 
 ## 使用
 
+GitHub Packages 容器镜像可通过挂载图片目录运行。
+
+```bash
+docker run --rm -v "$PWD:/images:ro" ghcr.io/zzz6519003/ai-image-check:v0.1.1 photo.png
+```
+
 ```bash
 ai-image-check photo.png
 ai-image-check photo.jpg --no-ocr --no-c2pa
+ai-image-check photo.png --locale zh-CN --format text
+ai-image-check photo.png --locale en --format text
 ```
+
+`--locale` 控制界面语言，支持 `auto`（默认）、`en` 和 `zh-CN`。默认输出 JSON，字段和值保持稳定。`--format text` 输出本地化文本。`--language` 单独控制 Tesseract 的 OCR 语言代码，例如 `--language eng`。
 
 ```python
 from ai_image_check import detect

@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!pyproject.toml
+!README.md
+!README.en.md
+!MANIFEST.in
+!LICENSE
+!src/
+!src/**
+**/__pycache__/
+**/*.egg-info/

@@ -7,7 +7,11 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-AI_TEXT = re.compile(r"豆包\s*(?:AI\s*)?生成|AI\s*生成|人工智能生成|AI[- ]generated", re.IGNORECASE)
+AI_TEXT = re.compile(
+    r"豆包\s*(?:AI\s*)?生成|AI\s*生成|人工智能生成|"
+    r"\bAI[- ]generated\b|\bgenerated\s+by\s+(?:an?\s+)?AI\b",
+    re.IGNORECASE,
+)
 AI_METADATA = re.compile(
     r"trainedAlgorithmicMedia|comfyui|stable diffusion|midjourney|dall[· -]?e|"
     r"parameters\s*[:=]|negative prompt\s*:", re.IGNORECASE
