@@ -7,6 +7,8 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+from .watermark import check_sdxl
+
 AI_TEXT = re.compile(
     r"豆包\s*(?:AI\s*)?生成|AI\s*生成|人工智能生成|"
     r"\bAI[- ]generated\b|\bgenerated\s+by\s+(?:an?\s+)?AI\b",
@@ -49,15 +51,18 @@ def _c2pa(path):
         return None, "c2pa_unavailable_or_unreadable"
 
 
-def detect(path, *, ocr=True, language="chi_sim+eng", c2pa=True):
+def detect(path, *, ocr=True, language="chi_sim+eng", c2pa=True, watermark=True):
     """Return evidence and coverage for an image path. No probability is inferred."""
     path = Path(path)
     evidence, checks = [], {}
     with Image.open(path) as source:
         metadata = dict(source.info)
         image = ImageOps.exif_transpose(source).convert("RGB")
+        exif = source.getexif()
+        metadata.update({f"exif:{key}": value for key, value in exif.items()})
         # Restrict OCR dimensions to keep resource use reasonable.
-        image.thumbnail((2400, 2400))
+        ocr_image = image.copy()
+        ocr_image.thumbnail((2400, 2400))
     for key, value in metadata.items():
         if isinstance(value, str) and AI_METADATA.search(value):
             evidence.append({"type": "metadata_hint", "detail": str(key)[:100]})
@@ -73,14 +78,20 @@ def detect(path, *, ocr=True, language="chi_sim+eng", c2pa=True):
     else:
         checks["c2pa"] = "disabled"
     if ocr:
-        text, error = _ocr(image, language)
+        text, error = _ocr(ocr_image, language)
         checks["ocr"] = error or "checked"
         if text:
             for match in AI_TEXT.finditer(text):
                 evidence.append({"type": "visible_text_hint", "detail": match.group()})
     else:
         checks["ocr"] = "disabled"
-    checks["invisible_watermark"] = "unsupported"
+    if watermark:
+        detail, status = check_sdxl(image)
+        checks["invisible_watermark"] = status
+        if detail:
+            evidence.append({"type": "sdxl_watermark_hint", "detail": detail})
+    else:
+        checks["invisible_watermark"] = "disabled"
     return {
         "verdict": "ai_indicated" if evidence else "inconclusive",
         "evidence": evidence,

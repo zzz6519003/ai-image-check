@@ -32,6 +32,7 @@ def build_parser(language):
     parser.add_argument("-h", "--help", action="help", help=translate("help"))
     parser.add_argument("image", help=translate("image"))
     parser.add_argument("--no-ocr", action="store_true", help=translate("no_ocr"))
+    parser.add_argument("--no-watermark", action="store_true", help=translate("no_watermark"))
     parser.add_argument("--no-c2pa", action="store_true", help=translate("no_c2pa"))
     parser.add_argument("--language", default="chi_sim+eng", help=translate("ocr_language"))
     parser.add_argument("--locale", choices=("auto", "en", "zh-CN"), default="auto",
@@ -51,7 +52,7 @@ def main(argv=None):
     args = build_parser(language).parse_args(argv)
     try:
         result = detect(args.image, ocr=not args.no_ocr, c2pa=not args.no_c2pa,
-                        language=args.language)
+                        language=args.language, watermark=not args.no_watermark)
     except (OSError, ValueError) as exc:
         print(f"{translate('cannot_read')}: {exc}", file=sys.stderr)
         return 2

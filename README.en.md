@@ -42,7 +42,7 @@ print(result["verdict"], result["evidence"], result["checks"])
 
 ## Invisible watermarks
 
-General invisible watermark detection is not implemented. Systems such as SynthID require a corresponding detector or service. The current check reports `unsupported`.
+Install the optional SDXL detector with `pip install -e '.[watermark]'`. Use `--no-watermark` to disable it. The detector requires an exact 48-bit match to the Diffusers SDXL fixed message. A match is evidence only. Compression, cropping and different generation settings can cause missed detections. Missing dependencies return `watermark_sdk_unavailable`. SynthID and other proprietary schemes are not supported. See the [Diffusers implementation](https://github.com/huggingface/diffusers/blob/main/src/diffusers/pipelines/stable_diffusion_xl/watermark.py).
 
 ## Development
 
@@ -63,3 +63,5 @@ GitHub Actions runs tests, checks, and builds on pushes and pull requests. Depen
 MIT licensed. See [LICENSE](LICENSE).
 
 Pushing a `v*` tag triggers the release workflow to build distributions and create a GitHub Release. The tag version should match `pyproject.toml`.
+
+Run the optional SDK integration test with `AI_IMAGE_CHECK_WATERMARK_TEST=1 pytest tests/test_watermark.py`. The optional dependency includes PyTorch and OpenCV and can be large.
