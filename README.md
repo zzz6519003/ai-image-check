@@ -23,7 +23,7 @@ python -m pip install -e '.[dev,c2pa]'
 GitHub Packages 容器镜像可通过挂载图片目录运行。
 
 ```bash
-docker run --rm -v "$PWD:/images:ro" ghcr.io/zzz6519003/ai-image-check:v0.1.1 photo.png
+docker run --rm -v "$PWD:/images:ro" ghcr.io/zzz6519003/ai-image-check-cli:v0.1.2 photo.png
 ```
 
 ```bash

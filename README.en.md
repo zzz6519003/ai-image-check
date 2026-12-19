@@ -19,7 +19,7 @@ Visible text recognition requires Tesseract and the desired language data. The d
 Run the GitHub Packages container with your image directory mounted.
 
 ```bash
-docker run --rm -v "$PWD:/images:ro" ghcr.io/zzz6519003/ai-image-check:v0.1.1 photo.png
+docker run --rm -v "$PWD:/images:ro" ghcr.io/zzz6519003/ai-image-check-cli:v0.1.2 photo.png
 ```
 
 ```bash
