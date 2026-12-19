@@ -1,0 +1,15 @@
+name: Bug report
+description: 报告检测或运行问题
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: 问题描述
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 复现步骤与环境
+      description: 请勿上传含有私人信息或未经授权的图片。
+    validations:
+      required: true

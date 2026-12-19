@@ -49,3 +49,5 @@ GitHub Actions 在推送和 PR 时运行测试、检查及构建。Dependabot �
 - [Google AI Trust and Transparency](https://cloud.google.com/security/compliance/ai-trust-and-transparency)
 
 MIT 许可，见 LICENSE。
+
+推送 `v*` 标签会触发 Release 工作流，构建发行包并创建 GitHub Release。标签版本应与 pyproject.toml 中的版本保持一致。
