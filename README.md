@@ -1,0 +1,51 @@
+# ai-image-check
+
+面向 Python 的 AI 图片来源线索检测库。首版在本地读取元数据、可选的 C2PA 声明及可见文字，输出可解释的证据。
+
+## 安装
+
+需要 Python 3.10+。
+
+```bash
+python -m pip install -e '.[dev,c2pa]'
+```
+
+可见文字识别需要系统安装 Tesseract 及简体中文和英文语言包。macOS 可使用 `brew install tesseract tesseract-lang`。没有 OCR 或 C2PA 时，对应检查会报告不可用。
+
+## 使用
+
+```bash
+ai-image-check photo.png
+ai-image-check photo.jpg --no-ocr --no-c2pa
+```
+
+```python
+from ai_image_check import detect
+
+result = detect("photo.png")
+print(result["verdict"], result["evidence"], result["checks"])
+```
+
+`ai_indicated` 表示发现 AI 相关线索，`inconclusive` 表示无法判断。文字和元数据可以被伪造、删除或误识别。C2PA 声明也需要结合签名验证结果及签发方信任情况判断，本版只读取声明，不验证可信身份。豆包文字标识可通过 OCR 命中，具体效果取决于清晰度和语言包。图片不含线索时不能断言由真人拍摄。
+
+## 不可见水印
+
+本版尚未实现通用不可见水印检测。SynthID 等需要相应检测器或服务，当前返回 unsupported。后续可增加供应商适配器并用授权样本评估。
+
+## 开发
+
+```bash
+pytest
+ruff check .
+python -m build
+```
+
+GitHub Actions 在推送和 PR 时运行测试、检查及构建。Dependabot 每周检查依赖更新。欢迎通过 Issues 提交不含隐私的样本描述和复现步骤。
+
+## 参考
+
+- [C2PA FAQ](https://c2pa.org/faqs/)
+- [C2PA Python](https://github.com/contentauth/c2pa-python)
+- [Google AI Trust and Transparency](https://cloud.google.com/security/compliance/ai-trust-and-transparency)
+
+MIT 许可，见 LICENSE。
